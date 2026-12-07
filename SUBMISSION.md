@@ -37,7 +37,7 @@ Gaming / on-chain game (realm). Target prize: Builder Award.
 Gno (gno.land), toolchain v1.8.0 (gno / gnokey / gnodev), Onyx testnet (chain ID onyx-1), gnoweb.
 
 ## Links
-- Code repository: https://github.com/zhangchaoyi310-zz/gnome-tavern-dice ⏳ (repo creation pending — local git repo is ready to push)
+- Code repository: https://github.com/zhangchaoyi310-zz/gnome-tavern-dice ✅ (public; source + docs + evidence pushed 2026-12-07; demo video mp4 is not in the repo — connector pushes text only, video needs separate hosting)
 - Testnet deployment: https://onyx.testnets.gno.land/r/g1tpllcdzukkjyu7c9r2znfjvfzu6sdp4s59j5jc/taverndice ✅ LIVE (deployed 2026-12-07, addpkg tx TSu8OrfRFJEseNXK3qVHZ23F4Q/J82XEMQA+wIw92eI=; seeded with 1 patron + 3 rolls — evidence/testnet-qrender.txt)
 - Realm path: gno.land/r/g1tpllcdzukkjyu7c9r2znfjvfzu6sdp4s59j5jc/taverndice
 - Demo video: ⏳ (file: video/gnome-tavern-dice-demo.mp4 in the workspace; upload to the form / a video host)

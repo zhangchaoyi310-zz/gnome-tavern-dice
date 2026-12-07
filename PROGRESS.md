@@ -14,7 +14,12 @@
       Live render captured in evidence/testnet-qrender.txt (1 patron / 3 rolls / leaderboard).
       Note: deploy.sh step 5 originally failed with "pkgpath not specified" — this gnokey version
       requires the -pkgpath flag on maketx call (no positional pkgpath); deploy.sh fixed accordingly.
-- [ ] Public GitHub repo
+- [x] Public GitHub repo — https://github.com/zhangchaoyi310-zz/gnome-tavern-dice (created empty,
+      pushed 2026-12-07 via GitHub connector snapshot push; main head d5ed48d574acaea22a9589e7b0b0af59e0e9cc16;
+      17 text files: realm source, README, SUBMISSION, NOTES, PROGRESS, deploy.sh, demo/index.html,
+      evidence txt x3, video/make_video.py + subs.srt, LICENSE, .gitignore.
+      SKIPPED (connector is UTF-8 text only): video/gnome-tavern-dice-demo.mp4 (binary),
+      video/frames/*.png (binary, gitignored), realm/gnomod.toml.bak + video/concat.txt (local intermediates))
 - [ ] README + demo page + DoraHacks submission text pack
 - [ ] Demo video (with audio track)
 - [ ] DoraHacks submission (browser step — may be a blocker to hand back)
