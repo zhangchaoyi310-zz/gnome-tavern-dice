@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍺 Gnome Tavern — Dice Hall (live demo)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#17100b; color:#f3e5cf; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color:#c9a86a; margin-bottom: 24px; }
+  .card { background:#241a10; border:1px solid #4a3520; border-radius:12px; padding:20px 24px; margin-bottom:20px; }
+  .card h2 { margin-top:0; color:#e8b34b; }
+  a.btn { display:inline-block; background:#e8b34b; color:#241a10; font-weight:bold; padding:10px 18px; border-radius:8px; text-decoration:none; margin-right:10px; }
+  a.btn.ghost { background:transparent; color:#e8b34b; border:1px solid #e8b34b; }
+  pre { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, Menlo, monospace; font-size:.85rem; line-height:1.5; }
+  table { border-collapse: collapse; width:100%; }
+  th, td { border-bottom:1px solid #4a3520; padding:6px 8px; text-align:left; }
+  th { color:#e8b34b; }
+  .err { color:#ff9d7a; }
+  code { background:#17100b; padding:2px 6px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🍺 The Gnome Tavern — Dice Hall</h1>
+  <div class="sub">A fully on-chain dice game on Gno.land · Gnome Tavern Hackathon</div>
+
+  <div class="card">
+    <h2>🎲 Play it live</h2>
+    <p>The hall lives on the Onyx testnet. Open the realm in gnoweb, switch to the
+       <b>Actions</b> tab, connect a wallet (e.g. Adena) and call <code>Register</code>,
+       then <code>Roll</code>. Doubles pay +10, a roll of 7 or 11 pays +15.</p>
+    <p>
+      <a class="btn" id="playBtn" href="#" target="_blank" rel="noopener">Open the tavern on gnoweb</a>
+      <a class="btn ghost" id="srcBtn" href="#" target="_blank" rel="noopener">Read the realm source</a>
+    </p>
+    <p>Prefer a terminal? <code>gnokey maketx call -func Roll …</code> — full commands are in the README.</p>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Live hall (read straight from the chain)</h2>
+    <div id="live">Pouring the ale… (querying the testnet RPC)</div>
+  </div>
+
+  <div class="card">
+    <h2>🧱 How it works</h2>
+    <p>One Gno realm holds everything: patrons, scores, titles, the leaderboard and the
+       recent-rolls feed. Dice are seeded by the block height, the caller's address hash
+       and a global roll counter, mixed with a splitmix-style finalizer — deterministic
+       on-chain, unpredictable before the block lands. Points only: the realm never
+       custodies coins.</p>
+  </div>
+</div>
+
+<script>
+// ---- config (filled in with the live deployment) ----
+const PKGPATH = "gno.land/r/g1tpllcdzukkjyu7c9r2znfjvfzu6sdp4s59j5jc/taverndice";
+const RPC = "https://rpc.onyx.testnets.gno.land:443";
+const GNOWEB = "https://onyx.testnets.gno.land/r/g1tpllcdzukkjyu7c9r2znfjvfzu6sdp4s59j5jc/taverndice";
+// ------------------------------------------------------
+
+document.getElementById("playBtn").href = GNOWEB;
+document.getElementById("srcBtn").href = GNOWEB + "$source";
+
+function toHex(s) {
+  return [...new TextEncoder().encode(s)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+// Tiny markdown subset: headings, bold, tables, lists, links — enough for Render output.
+function md(src) {
+  const lines = src.split("\n");
+  let html = "", inTable = false, inList = false;
+  const closeBlocks = () => {
+    if (inTable) { html += "</tbody></table>"; inTable = false; }
+    if (inList) { html += "</ul>"; inList = false; }
+  };
+  const inline = s => esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  for (const line of lines) {
+    if (line.startsWith("|") && line.endsWith("|")) {
+      const cells = line.split("|").slice(1, -1).map(c => c.trim());
+      if (cells.every(c => /^:?-{3,}:?$/.test(c))) continue;
+      if (!inTable) { closeBlocks(); html += "<table><tbody>"; inTable = true; }
+      html += "<tr>" + cells.map(c => "<td>" + inline(c) + "</td>").join("") + "</tr>";
+    } else if (line.startsWith("- ")) {
+      if (!inList) { closeBlocks(); html += "<ul>"; inList = true; }
+      html += "<li>" + inline(line.slice(2)) + "</li>";
+    } else if (line.startsWith("## ")) { closeBlocks(); html += "<h3>" + inline(line.slice(3)) + "</h3>";
+    } else if (line.startsWith("# ")) { closeBlocks(); html += "<h3>" + inline(line.slice(2)) + "</h3>";
+    } else if (line.trim() === "") { closeBlocks();
+    } else { closeBlocks(); html += "<p>" + inline(line) + "</p>"; }
+  }
+  closeBlocks();
+  return html;
+}
+
+async function load() {
+  const el = document.getElementById("live");
+  try {
+    const url = RPC + "/abci_query?path=" + encodeURIComponent('"vm/qrender"') +
+                "&data=0x" + toHex(PKGPATH + ":");
+    const res = await fetch(url);
+    const json = await res.json();
+    const b64 = json.result.response.value;
+    if (!b64) throw new Error("empty response — is the realm deployed yet?");
+    const text = new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+    el.innerHTML = md(text);
+  } catch (e) {
+    el.innerHTML = '<span class="err">Could not read the hall from the testnet RPC (' +
+      esc(String(e)) + '). The realm page on gnoweb (button above) always works.</span>';
+  }
+}
+load();
+</script>
+</body>
+</html>

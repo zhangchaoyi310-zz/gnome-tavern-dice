@@ -1,0 +1,26 @@
+height: 0
+data: # 🍺 The Gnome Tavern — Dice Hall
+
+Welcome, traveler. This tavern lives entirely on Gno.land: pull up a stool, roll the bone dice, and climb the leaderboard. Doubles pour an ale on the house (**+10**), and a roll of 7 or 11 breathes dragon fire (**+15**).
+
+**Hall record:** 1 patrons, 3 rolls so far.
+
+## 🎲 How to play
+
+1. Open the **Actions** tab of this page (or use `gnokey maketx call`).
+2. Call **Register** with your tavern name.
+3. Call **Roll** — two dice, instant points, on-chain forever.
+4. Come back and defend your seat at the top of the board.
+
+## 🏆 Leaderboard
+
+| # | Patron | Title | Score | Games | Best roll | Doubles | Jackpots |
+|---|--------|-------|-------|-------|-----------|---------|----------|
+| 1 | [Barkeep Bram](patron/g1tpllcdzukkjyu7c9r2znfjvfzu6sdp4s59j5jc) | New Face | 16 | 3 | 6 | 0 | 0 |
+
+## 🕯️ Recent rolls
+
+- **Barkeep Bram** rolled 1 + 5 → **6 points**
+- **Barkeep Bram** rolled 2 + 4 → **6 points**
+- **Barkeep Bram** rolled 3 + 1 → **4 points**
+

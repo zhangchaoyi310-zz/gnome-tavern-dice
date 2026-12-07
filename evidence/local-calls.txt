@@ -1,0 +1,13 @@
+Enter password.
+("Welcome to the Gnome Tavern, Barkeep Bram! Your mug is on the shelf." string)
+
+
+Enter password.
+("Barkeep Bram rolled 3 + 1 = 4 +4 points (total 4, New Face)" string)
+
+Enter password.
+("Barkeep Bram rolled 2 + 4 = 6 +6 points (total 10, New Face)" string)
+
+Enter password.
+("Barkeep Bram rolled 1 + 5 = 6 +6 points (total 16, New Face)" string)
+

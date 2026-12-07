@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:09,000
+Welcome to the Gnome Tavern Dice Hall — a fully on-chain dice game on Gno.land.
+
+2
+00:00:09,000 --> 00:00:18,000
+Register, roll two dice, climb the leaderboard. Doubles pay +10; 7 or 11 pays +15.
+
+3
+00:00:18,000 --> 00:00:27,000
+Everything runs in one Gno realm: patrons, scoring, titles, leaderboard, live feed.
+
+4
+00:00:27,000 --> 00:00:36,000
+Unit tests cover registration, ordering, titles, dice coverage and rendering. Lint is clean.
+
+5
+00:00:36,000 --> 00:00:45,000
+On a local devnet: Bram registers, rolls three times, and the hall page renders the board.
+
+6
+00:00:45,000 --> 00:00:54,000
+On Onyx, anyone can play from the gnoweb Actions tab — or query the hall from a terminal.
+
+7
+00:00:54,000 --> 00:01:03,000
+Gnome Tavern Dice Hall — small, complete, and on-chain. Links are in the README. Thanks!
